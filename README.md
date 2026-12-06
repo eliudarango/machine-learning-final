@@ -128,22 +128,3 @@ python python/analyze_results.py        # tablas, aceleración, break-even, figu
   logarítmica, calculado por separado con el tiempo por época y con el tiempo de extremo a extremo.
 * **Precisión numérica:** MSE y R² después de épocas fijas, comparados entre motores y contra la
   solución exacta en `float64` (ecuaciones normales).
-
-## Qué se verificó (y qué no)
-
-* Los shaders se probaron en un Chromium con WebGPU por software (SwiftShader) contra una
-  referencia en `float64` en 7 tamaños (incluidos `n` que no es múltiplo del bloque) y 3
-  combinaciones de workgroup: diferencia relativa del MSE menor a `1.4e-7`.
-* `src/prng.js` y `python/prng.py` producen datos idénticos en `n × d` = 1 000×5, 50 000×20 y 200 000×100.
-* La prueba de humo de la interfaz (`tests/ui_smoke.mjs`) pasa con el motor WGSL.
-* **No** se midió rendimiento en una GPU real, y el baseline de TensorFlow.js y el de TensorFlow en
-  Python se escribieron pero no se ejecutaron en el entorno de desarrollo (sin internet ni
-  TensorFlow). Todos los tiempos del artículo deben provenir de tu máquina.
-
-## Limitaciones conocidas
-
-* `X` debe caber en un solo *storage buffer*; el tamaño máximo depende del dispositivo
-  (`maxStorageBufferBindingSize`). Las configuraciones que no caben se registran como error.
-* El número de parámetros está limitado a `maxp = 1024`.
-* En el navegador, el temporizador tiene una resolución limitada; por eso el tiempo por época se
-  obtiene promediando muchas épocas.
