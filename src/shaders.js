@@ -1,3 +1,26 @@
+// =============================================================================
+// shaders.js : Compute Shaders en WGSL para la regresión lineal vectorizada
+// =============================================================================
+// Descenso de gradiente por lotes completos (batch):
+//
+//        theta := theta - (alpha / n) * X^T (X theta - y)
+//
+// con X de tamaño n x p (p = d + 1, la primera columna es de unos = intercepto).
+//
+// Disposición de memoria: X se guarda "por características" (feature-major),
+// es decir xt[k * n + i] = X[i][k]. Con esta disposición, hilos consecutivos
+// (índices i consecutivos) leen direcciones consecutivas tanto en el kernel del
+// residuo como en el del gradiente (accesos coalescidos).
+//
+// Cada época ejecuta tres kernels dentro de un mismo compute pass:
+//   1) residual : r[i] = sum_k theta[k] * X[i][k] - y[i]     (un hilo por fila)
+//   2) gradient : partial[j][c] = sum_{i en chunk c} X[i][j] * r[i]
+//                 (un workgroup por (chunk c, característica j); reducción
+//                  paralela en memoria compartida)
+//   3) update   : theta[j] -= (alpha/n) * sum_c partial[j][c]  (un hilo por j)
+// Un cuarto kernel (loss) calcula la suma parcial de r^2 para el MSE.
+// =============================================================================
+
 export const UPDATE_WG = 64; // tamaño de workgroup del kernel de actualización
 
 export function makeShaderSource({ wg = 256, elems = 8, maxp = 1024 } = {}) {

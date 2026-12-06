@@ -1,3 +1,5 @@
+// Vuelca un conjunto de datos generado en JavaScript a un archivo binario (float32)
+// para compararlo con python/prng.py.  node tests/dump_dataset.mjs 1000 5 /tmp/js_ds.bin
 import fs from 'node:fs';
 import { generateDataset } from '../src/prng.js';
 

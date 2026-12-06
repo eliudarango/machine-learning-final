@@ -1,3 +1,13 @@
+// =============================================================================
+// webgpu_linreg.js : biblioteca de regresión lineal vectorizada en WebGPU
+// =============================================================================
+// No depende de ninguna biblioteca de aprendizaje automático. Solo usa la API
+// WebGPU del navegador (navigator.gpu). Se encarga de:
+//   - inicializar el dispositivo y compilar los shaders (init / compile),
+//   - transferir los tensores CPU -> GPU con Storage Buffers y Uniform Buffers,
+//   - controlar el bucle de entrenamiento,
+//   - leer de vuelta theta y el MSE (GPU -> CPU).
+// =============================================================================
 import { makeShaderSource, UPDATE_WG } from './shaders.js';
 
 const now = () => performance.now();

@@ -1,3 +1,8 @@
+// Prueba automática de corrección de los shaders en un Chromium sin interfaz.
+//   npm i playwright && npx playwright install chromium
+//   node tests/headless_check.mjs
+// Con GPU real usa tu GPU; sin GPU usa SwiftShader (software), útil para comprobar
+// la corrección numérica (NO para medir rendimiento).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

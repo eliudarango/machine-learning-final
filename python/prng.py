@@ -1,3 +1,13 @@
+"""
+prng.py : datos sintéticos idénticos a los de src/prng.js
+=========================================================
+Generador basado en contador (hash de 32 bits sobre el índice), implementado con
+NumPy vectorizado. Produce exactamente el mismo conjunto de datos que la versión
+de JavaScript, para que WebGPU, TensorFlow.js y TensorFlow/Python entrenen con los
+mismos datos sin intercambiar archivos.
+
+Modelo:  y = theta0 + sum_j theta_j x_j + sigma * eps,  x_j, theta_j, eps ~ N(0,1)
+"""
 import numpy as np
 
 M32 = np.uint32(0xFFFFFFFF)

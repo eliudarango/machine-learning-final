@@ -1,3 +1,6 @@
+// =============================================================================
+// verify.js : prueba de corrección contra una referencia en doble precisión (CPU)
+// =============================================================================
 import { generateDataset } from './prng.js';
 
 // Descenso de gradiente en float64 en la CPU, con la misma fórmula que la GPU.

@@ -1,3 +1,17 @@
+// =============================================================================
+// prng.js : datos sintéticos reproducibles (idénticos en JavaScript y en Python)
+// =============================================================================
+// Se usa un generador "basado en contador": el valor k-ésimo de cada flujo se
+// obtiene aplicando un hash de 32 bits al índice k. Así cualquier elemento de la
+// matriz X se puede calcular de forma independiente (sin estado), y la misma
+// fórmula se implementa en python/prng.py. De esta forma las tres plataformas
+// (WebGPU, TensorFlow.js y TensorFlow/Python) entrenan con exactamente los mismos
+// datos sin tener que mover archivos de cientos de megabytes.
+//
+// Modelo verdadero:  y = theta0 + sum_j theta_j * x_j + sigma * epsilon
+//   x_j ~ N(0,1), theta0 = 1.5, theta_j ~ N(0,1), epsilon ~ N(0,1), sigma = 0.5
+// =============================================================================
+
 // Hash de 32 bits (lowbias32, Chris Wellons). Entrada y salida: uint32.
 export function hash32(x) {
   x = (x ^ (x >>> 16)) >>> 0;
